@@ -67,7 +67,7 @@ Colours are CSS variables on `.ch` in `charts.css`: `--c1` to `--c8` for series,
 
 Dark mode switches when any parent has the `dark` class (Tailwind, next-themes) or `data-theme="dark"`.
 
-The default palette is eight modern greys; set `--c1` to `--c8` to bring in your brand colours. Empty parts of bars, rings and tracks use a quiet square-dot fill (`--track` and `--dot`).
+The default palette is eight modern greys. To use your brand colours, open **Colours** on [liniqo.com/charts](https://liniqo.com/charts/?utm_source=github&utm_medium=readme&utm_campaign=charts), pick one or more colours, and copy the palette CSS: every series gets a lighter or darker shade of your colours so neighbouring series stay apart. Or set `--c1` to `--c8` yourself. Empty parts of bars, rings and tracks use a quiet square-dot fill (`--track` and `--dot`).
 
 Charts have tooltips, a dashed crosshair on hover and entry animations, and the animations respect `prefers-reduced-motion`.
 

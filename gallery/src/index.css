@@ -65,7 +65,7 @@ h1{margin:0;font:700 clamp(30px,6vw,52px)/1.04 var(--display);letter-spacing:-.0
 @media(min-width:640px){.scrim{align-items:center}.sheet{border-radius:18px}}
 @keyframes up{from{transform:translateY(24px);opacity:0}}
 .sheet-h{display:flex;justify-content:space-between;align-items:center;gap:12px}.sheet-h b{font:700 18px var(--display);margin-right:10px}.sheet-h span{color:var(--muted);font-size:13px}
-.x{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px}
+.sheet-x{height:32px;padding:0 12px;border-radius:3px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px}
 .demo{background:var(--page);border-radius:16px;padding:14px}.demo .ch{background:var(--surface);border-radius:14px;padding:10px}
 pre{margin:0;padding:14px;border-radius:12px;background:var(--page);border:1px solid var(--line);overflow-x:auto;font:12.5px/1.6 var(--mono);color:var(--ink2)}
 .copy{height:42px;border-radius:10px;border:0;background:var(--ink);color:var(--page);cursor:pointer;font-weight:600}
@@ -86,7 +86,7 @@ pre{margin:0;padding:14px;border-radius:12px;background:var(--page);border:1px s
 .tip.below{transform:translate(-50%,18px)}.tip.below:after{bottom:auto;top:-4px}
 @keyframes tipin{from{opacity:0;margin-top:5px}}
 .tip b{display:block;font:500 10px var(--mono,ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:3px}.tip div{display:flex;align-items:center;gap:6px}.tip span{opacity:.7}.tip em{font:600 12px var(--mono,ui-monospace,monospace);font-style:normal;margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}
-.m{transition:opacity .28s cubic-bezier(.2,.8,.2,1),filter .28s;cursor:crosshair}
+.ch .m{transition:opacity .28s cubic-bezier(.2,.8,.2,1),filter .28s;cursor:crosshair}
 @media(hover:hover){.ch:has(.m:hover) .m:not(:hover){opacity:.22;filter:saturate(0)}.ch .m:hover{opacity:1}}
 /* crosshair: dashed rulers through the pointer while a mark is hovered */
 .xh{position:absolute;pointer-events:none;z-index:2;opacity:.55;animation:fd .2s ease-out}
@@ -115,3 +115,29 @@ pre{margin:0;padding:14px;border-radius:12px;background:var(--page);border:1px s
 .setup .dl{flex:none;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:9px;background:var(--surface);color:var(--ink);border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:13px}
 .setup .dl:hover{background:var(--track)}
 pre{max-height:320px}
+
+/* colour picker */
+.pal{position:relative;flex:none}
+.palbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:13.5px}
+.palbtn:hover,.palbtn.on{border-color:var(--ink)}
+.sw{display:inline-flex}.sw i{width:14px;height:14px;border-radius:2px;border:1.5px solid var(--surface);margin-left:-5px;display:block}.sw i:first-child{margin-left:0}
+.palpop{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:min(340px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px -18px rgba(0,0,0,.28);animation:tipin .2s cubic-bezier(.2,.8,.2,1)}
+.pk{margin:0;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.picks{display:flex;flex-direction:column;gap:6px}
+.pick{display:flex;align-items:center;gap:8px}
+.pick label{position:relative;width:30px;height:30px;border-radius:3px;flex:none;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.pick label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.pick .hex{flex:1;min-width:0;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:var(--page);color:var(--ink);font:12.5px var(--mono);text-transform:uppercase}
+.pick .px{width:30px;height:30px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--ink2);cursor:pointer;font-size:16px;line-height:1}
+.pick .px:hover{border-color:var(--ink);color:var(--ink)}
+.add{height:30px;border:1px dashed color-mix(in oklab,var(--ink) 35%,transparent);border-radius:3px;background:transparent;color:var(--ink);cursor:pointer;font-size:13px}
+.add:hover{border-style:solid}
+.ramp{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.ramp i{height:18px;border-radius:2px;display:block;transition:background .3s}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--ink2);cursor:pointer;font-size:12.5px;text-align:left;white-space:nowrap;overflow:hidden}
+.presets button:hover{color:var(--ink);border-color:color-mix(in oklab,var(--ink) 40%,transparent)}.presets button.on{border-color:var(--ink);color:var(--ink)}
+.palfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.4}
+.palfoot button,.palcss button{flex:none;height:30px;padding:0 12px;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--page);cursor:pointer;font-size:12.5px}
+.palcss{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:10px;padding:12px 14px;border-radius:3px;border:1px dashed var(--line);font-size:13px;color:var(--ink2)}
+.palcss code{font:12px var(--mono);color:var(--ink)}
+@media(max-width:640px){.row{flex-wrap:wrap}.row input{flex-basis:100%;max-width:none}.palpop{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto}}

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CATS, META, REG, TOTAL, Entry } from './registry';
 
 import NAMES from './public-names.json';
+import { paletteVars, paletteCss, PRESETS, isHex } from './palette';
 /** the exported component name in the download (components/charts/index.ts) */
 export const pub = (e: Entry) => (NAMES as Record<string, string>)[e.name] || e.tag;
 const lit = (v: any): string => {
@@ -49,6 +50,21 @@ export default function App() {
   const [picked, setPicked] = useState(() => { try { return !!localStorage.getItem('charts-theme'); } catch { return false; } });
   useEffect(() => { if (picked) document.documentElement.setAttribute('data-theme', theme); }, [theme, picked]);
   const setT = (t: 'light' | 'dark') => { setTheme(t); setPicked(true); try { localStorage.setItem('charts-theme', t); } catch { /* no storage */ } };
+  // custom colours: one or more picked colours become shades for --c1 … --c8 (empty = monochrome)
+  const [colors, setColors] = useState<string[]>(() => { try { const v = JSON.parse(localStorage.getItem('charts-colors') || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string' && isHex(x)).slice(0, 4) : []; } catch { return []; } });
+  const [pal, setPal] = useState(false), [cssCopied, setCssCopied] = useState(false);
+  const keys = useRef<string[]>([]);
+  useEffect(() => {
+    const st = document.documentElement.style, v = paletteVars(colors, theme);
+    keys.current.forEach((k) => st.removeProperty(k));
+    Object.entries(v).forEach(([k, x]) => st.setProperty(k, x));
+    keys.current = Object.keys(v);
+    try { localStorage.setItem('charts-colors', JSON.stringify(colors)); } catch { /* no storage */ }
+  }, [colors, theme]);
+  useEffect(() => { if (!pal) return; const f = (ev: MouseEvent) => { if (!(ev.target as HTMLElement).closest('.pal')) setPal(false); }; document.addEventListener('pointerdown', f); return () => document.removeEventListener('pointerdown', f); }, [pal]);
+  const css = paletteCss(colors);
+  const copyCss = () => { try { navigator.clipboard.writeText(css).then(() => { setCssCopied(true); setTimeout(() => setCssCopied(false), 1400); }, () => {}); } catch { /* blocked */ } };
+  const setAt = (i: number, c: string) => setColors((cs) => cs.map((x, j) => (j === i ? c : x)));
   const [q, setQ] = useState(''), [open, setOpen] = useState<null | { e: Entry; label: string; props: any }>(null), [copied, setCopied] = useState(false);
   useEffect(() => { const f = () => { const h = location.hash.slice(1); setCat(CATS.some((c) => c[0] === h) ? h : 'all'); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   useEffect(() => { const f = (ev: KeyboardEvent) => ev.key === 'Escape' && setOpen(null); addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
@@ -75,6 +91,35 @@ export default function App() {
           <div className="seg" role="group" aria-label="Theme">
             <button className={theme === 'light' ? 'on' : ''} aria-pressed={theme === 'light'} onClick={() => setT('light')}>Light</button>
             <button className={theme === 'dark' ? 'on' : ''} aria-pressed={theme === 'dark'} onClick={() => setT('dark')}>Dark</button>
+          </div>
+          <div className="pal">
+            <button className={'palbtn' + (pal ? ' on' : '')} aria-expanded={pal} onClick={() => setPal(!pal)}>
+              <span className="sw">{(colors.length ? colors : ['#18181b', '#9a9aa3']).map((c, i) => <i key={i} style={{ background: c }} />)}</span>Colours
+            </button>
+            {pal && (
+              <div className="palpop" role="dialog" aria-label="Chart colours">
+                <p className="pk">Your colours</p>
+                <div className="picks">
+                  {colors.map((c, i) => (
+                    <span key={i} className="pick">
+                      <label style={{ background: c }}><input type="color" value={c} onChange={(e) => setAt(i, e.target.value)} aria-label={'Colour ' + (i + 1)} /></label>
+                      <input className="hex" value={c} spellCheck={false} onChange={(e) => { const x = e.target.value.trim(); if (isHex(x)) setAt(i, x.startsWith('#') ? x : '#' + x); }} aria-label={'Hex colour ' + (i + 1)} />
+                      <button className="px" aria-label="Remove colour" onClick={() => setColors(colors.filter((_, j) => j !== i))}>×</button>
+                    </span>
+                  ))}
+                  {colors.length < 4 && <button className="add" onClick={() => setColors([...colors, colors.length ? ['#f59e0b', '#0d9488', '#e11d48'][colors.length - 1] : '#4f46e5'])}>+ Add colour</button>}
+                </div>
+                <div className="ramp" aria-label="Series colours">{Array.from({ length: 8 }, (_, i) => <i key={i} style={{ background: `var(--c${i + 1})` }} />)}</div>
+                <p className="pk">Presets</p>
+                <div className="presets">
+                  {PRESETS.map(([n, cs]) => <button key={n} className={JSON.stringify(cs) === JSON.stringify(colors) ? 'on' : ''} onClick={() => setColors(cs)}><span className="sw">{(cs.length ? cs : ['#18181b', '#9a9aa3']).map((c, i) => <i key={i} style={{ background: c }} />)}</span>{n}</button>)}
+                </div>
+                <div className="palfoot">
+                  <span>{colors.length ? 'Each colour gets lighter and darker shades so series stay apart.' : 'Pick a colour to tint every chart.'}</span>
+                  {colors.length > 0 && <button onClick={copyCss}>{cssCopied ? 'Copied' : 'Copy CSS'}</button>}
+                </div>
+              </div>
+            )}
           </div>
         </div>
         <div className="chips">
@@ -103,11 +148,12 @@ export default function App() {
       {open && (
         <div className="scrim" onClick={() => setOpen(null)}>
           <div className="sheet" role="dialog" aria-modal="true" aria-label={open.e.name + ' code'} onClick={(ev) => ev.stopPropagation()}>
-            <div className="sheet-h"><div><b>{open.e.name}</b><span>{open.label}</span></div><button className="x" onClick={() => setOpen(null)} aria-label="Close">Close</button></div>
+            <div className="sheet-h"><div><b>{open.e.name}</b><span>{open.label}</span></div><button className="sheet-x" onClick={() => setOpen(null)} aria-label="Close">Close</button></div>
             <div className="demo"><open.e.C {...open.e.base} {...open.props} /></div>
             <div className="setup"><span><b>First time?</b> Add the chart files to <code>src/components/charts</code>, then import <code>charts.css</code> once.</span><a className="dl" href="liniqo-charts.zip" download>Download files</a></div>
             <pre><code>{code}</code></pre>
             <button className="copy" onClick={copy}>{copied ? 'Copied' : 'Copy code'}</button>
+            {css && <div className="palcss"><span><b>Your colours.</b> Paste this after <code>charts.css</code> so the charts match.</span><button onClick={copyCss}>{cssCopied ? 'Copied' : 'Copy palette CSS'}</button></div>}
           </div>
         </div>
       )}
