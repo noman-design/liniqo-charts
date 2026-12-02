@@ -56,8 +56,8 @@ export function Gauge({ value = 68, sweep = 180, mode = 'fill', thick, needle, l
     <Chart label="Gauge">
       <g {...m(label, value + ' / 100', mode === 'zones' ? zc : C(0))}>
         {mode === 'zones' ? zones.map(([c, s, e]: any, i: number) => <path key={i} className="fd" style={I(i * 3)} d={arcLine(cx, cy, r, a0 + (sp * s) / 100 + (i ? 0.025 : 0), a0 + (sp * e) / 100 - (i < 2 ? 0.025 : 0))} fill="none" stroke={c} strokeWidth={th} strokeLinecap="butt" opacity={value >= s && (value < e || e === 100) ? 1 : 0.3} />)
-          : mode === 'steps' ? Array.from({ length: 30 }, (_, i) => <path key={i} className="fd" style={I(i)} d={arcLine(cx, cy, r, a0 + (sp * i) / 30 + 0.012, a0 + (sp * (i + 1)) / 30 - 0.012)} fill="none" stroke={(i + 0.5) / 30 <= value / 100 ? SEQ(0.25 + (i / 30) * 0.75) : 'var(--track)'} strokeWidth={th} />)
-            : <><path d={arcLine(cx, cy, r, a0, a0 + sp)} fill="none" stroke="var(--track)" strokeWidth={th} strokeLinecap="round" /><path className="dr" pathLength={1} d={arcLine(cx, cy, r, a0, av)} fill="none" stroke={C(0)} strokeWidth={th} strokeLinecap="round" /></>}
+          : mode === 'steps' ? Array.from({ length: 30 }, (_, i) => <path key={i} className="fd" style={I(i)} d={arcLine(cx, cy, r, a0 + (sp * i) / 30 + 0.012, a0 + (sp * (i + 1)) / 30 - 0.012)} fill="none" stroke={(i + 0.5) / 30 <= value / 100 ? SEQ(0.25 + (i / 30) * 0.75) : 'var(--track-fill)'} strokeWidth={th} />)
+            : <><path d={arcLine(cx, cy, r, a0, a0 + sp)} fill="none" stroke="var(--track-fill)" strokeWidth={th} strokeLinecap="round" /><path className="dr" pathLength={1} d={arcLine(cx, cy, r, a0, av)} fill="none" stroke={C(0)} strokeWidth={th} strokeLinecap="round" /></>}
         {tks && [0, 25, 50, 75, 100].map((t) => { const [tx, ty] = polar(cx, cy, R + 10, a0 + (sp * t) / 100); return <text key={t} x={tx} y={ty + 3} textAnchor="middle">{t}</text>; })}
         {needle ? <g><line className="fd" x1={cx} y1={cy} x2={nx} y2={ny} stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" /><circle cx={cx} cy={cy} r="6" fill="var(--ink)" stroke="var(--surface)" strokeWidth="2" /><text className="big" x={cx} y={cy + 34} textAnchor="middle" style={{ fontSize: 20 }}>{value}</text></g>
           : <><text className="big" x={cx} y={cy - (sweep > 180 ? -6 : 16)} textAnchor="middle">{value}</text><text x={cx} y={cy + (sweep > 180 ? 22 : 0)} textAnchor="middle">{label}</text></>}
@@ -73,8 +73,8 @@ export function ProgressRing({ value = 72, thick, thin, cap = 'round', segments,
   return (
     <Chart label="Progress ring">
       <g {...m(label, value + '%', C(color))}>
-        {N ? Array.from({ length: N }, (_, i) => <path key={i} className="fd" style={I(i)} d={arcLine(cx, cy, r, (TAU * i) / N + 0.03, (TAU * (i + 1)) / N - 0.03)} fill="none" stroke={(i + 0.5) / N <= value / 100 ? C(color) : 'var(--track)'} strokeWidth={th} strokeLinecap={N > 30 ? 'butt' : 'round'} />)
-          : <><circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--track)" strokeWidth={dashed ? 2 : th} strokeDasharray={dashed ? '2 5' : undefined} /><path className="dr" pathLength={1} d={arcLine(cx, cy, r, 0, (TAU * value) / 100)} fill="none" stroke={C(color)} strokeWidth={th} strokeLinecap={cap} /></>}
+        {N ? Array.from({ length: N }, (_, i) => <path key={i} className="fd" style={I(i)} d={arcLine(cx, cy, r, (TAU * i) / N + 0.03, (TAU * (i + 1)) / N - 0.03)} fill="none" stroke={(i + 0.5) / N <= value / 100 ? C(color) : 'var(--track-fill)'} strokeWidth={th} strokeLinecap={N > 30 ? 'butt' : 'round'} />)
+          : <><circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--track-fill)" strokeWidth={dashed ? 2 : th} strokeDasharray={dashed ? '2 5' : undefined} /><path className="dr" pathLength={1} d={arcLine(cx, cy, r, 0, (TAU * value) / 100)} fill="none" stroke={C(color)} strokeWidth={th} strokeLinecap={cap} /></>}
         <text className="big" x={cx} y={cy + 4} textAnchor="middle">{value}%</text><text x={cx} y={cy + 20} textAnchor="middle">{label}</text>
       </g>
     </Chart>
@@ -108,7 +108,7 @@ export function RadialColumn({ data, inner = 0.34, mode = 'single', sorted, labe
         const a = (TAU * (i + 0.5)) / n, r1 = r0 + ((R - r0) * d.value) / mx, [x0, y0] = polar(cx, cy, r0, a), [x1, y1] = polar(cx, cy, r1, a), [xt, yt] = polar(cx, cy, R, a), [lx, ly] = polar(cx, cy, R + 15, a);
         const col = mode === 'color' ? C(i) : mode === 'seq' ? SEQ(0.2 + (d.value / mx) * 0.8) : C(0);
         return <g key={i} {...m(d.label, fmt(d.value), col)}>
-          {track && <line x1={x0} y1={y0} x2={xt} y2={yt} stroke="var(--track)" strokeWidth={w} strokeLinecap={round ? 'round' : 'butt'} />}
+          {track && <line x1={x0} y1={y0} x2={xt} y2={yt} stroke="var(--track-fill)" strokeWidth={w} strokeLinecap={round ? 'round' : 'butt'} />}
           <line className="fd" style={I(i)} x1={x0} y1={y0} x2={x1} y2={y1} stroke={col} strokeWidth={w} strokeLinecap={round ? 'round' : 'butt'} />
           {labels && <text x={lx} y={ly + 3.5} textAnchor="middle">{d.label}</text>}
         </g>;

@@ -18,7 +18,7 @@ export function Sankey({ data, link = 'gradient', nodeW = 8, labels = true, gap 
         const a = pos[l.s], b = pos[l.t], w = l.v * k, ya = a.y + a.o + w / 2, yb = b.y + b.n + w / 2, xa = a.x + nodeW, mx = (xa + b.x) / 2; a.o += w; b.n += w;
         return <path key={i} {...m(nodes[l.s].name + ' → ' + nodes[l.t].name, fmt(l.v), C(l.s), 'fd')} style={I(i)} d={`M${xa},${ya}C${mx},${ya} ${mx},${yb + 0.01} ${b.x},${yb + 0.01}`} fill="none" stroke={link === 'gradient' ? `url(#${id + i})` : link === 'source' ? C(l.s) : 'var(--ink)'} strokeOpacity={link === 'muted' ? 0.1 : 0.38} strokeWidth={Math.max(1, w)} />;
       })}
-      {nodes.map((n: any, i: number) => <g key={i} {...m(n.name, fmt(val[i]), C(i))}><rect x={pos[i].x} y={pos[i].y} width={nodeW} height={pos[i].h} rx={Math.min(3, nodeW / 2)} fill={C(i)} />
+      {nodes.map((n: any, i: number) => <g key={i} {...m(n.name, fmt(val[i]), C(i))}><rect x={pos[i].x} y={pos[i].y} width={nodeW} height={pos[i].h} rx={Math.min(2, Math.min(3, nodeW / 2))} fill={C(i)} />
         {labels && <text x={n.col === cols - 1 ? pos[i].x + nodeW + 5 : pos[i].x + nodeW + 5} y={pos[i].y + pos[i].h / 2 + 3.5} className={n.col === cols - 1 ? '' : 'v'} pointerEvents="none">{n.name}</text>}</g>)}
     </Chart>
   );
@@ -57,7 +57,7 @@ export function Treemap({ data, gap = 2, radius = 4, mode = 'color', values }: a
       {out.map((d, k) => {
         const col = mode === 'seq' ? SEQ(0.18 + (d.value / mx) * 0.82) : mode === 'group' ? C(d.group ?? 0) : C(d.i), dark = mode === 'seq' ? d.value / mx > 0.45 : true;
         return <g key={k} {...m(d.label, [{ k: fmt(d.value), v: Math.round((d.value / tot) * 100) + '%', c: col }], undefined, 'pop')} style={I(k)}>
-          <rect x={d.x + gap / 2} y={d.y + gap / 2} width={Math.max(1, d.w - gap)} height={Math.max(1, d.h - gap)} rx={radius} fill={col} fillOpacity={mode === 'group' ? 1 - (k % 3) * 0.2 : 1} />
+          <rect x={d.x + gap / 2} y={d.y + gap / 2} width={Math.max(1, d.w - gap)} height={Math.max(1, d.h - gap)} rx={Math.min(2, radius)} fill={col} fillOpacity={mode === 'group' ? 1 - (k % 3) * 0.2 : 1} />
           {d.w > 44 && d.h > 20 && <text x={d.x + 7} y={d.y + 15} pointerEvents="none" style={{ fill: mode === 'seq' ? (dark ? 'var(--seq-on-hi)' : 'var(--seq-on-lo)') : on(mode === 'group' ? d.group : d.i), fontWeight: 600 }}>{d.label}</text>}
           {values && d.w > 44 && d.h > 34 && <text x={d.x + 7} y={d.y + 28} pointerEvents="none" style={{ fill: mode === 'seq' ? (dark ? 'var(--seq-on-hi)' : 'var(--seq-on-lo)') : on(mode === 'group' ? d.group : d.i), opacity: 0.8 }}>{fmt(d.value)}</text>}
         </g>;
@@ -154,7 +154,7 @@ export function Gantt({ data, pill, progress, grouped, today, milestones, weeks 
         return <g key={i} {...m(d.label, [{ k: 'Weeks', v: `${d.start + 1}–${d.end}`, c: col }, { k: 'Done', v: d.done + '%' }])}>
           <rect x="0" y={cy - rh / 2} width={W} height={rh} fill="transparent" /><text x={b.x0 - 8} y={cy + 3.5} textAnchor="end">{d.label}</text>
           {milestones && d.end - d.start <= 1 ? <path className="pop" style={I(i)} d={`M${x(d.start + 0.5)},${cy - 7}l7,7l-7,7l-7,-7Z`} fill="var(--ink)" />
-            : <><rect className="gx" style={I(i)} x={x(d.start)} y={cy - bh / 2} width={w} height={bh} rx={rx} fill={col} opacity={progress ? 0.25 : 1} />{progress && <rect className="gx" style={I(i + 2)} x={x(d.start)} y={cy - bh / 2} width={(w * d.done) / 100} height={bh} rx={rx} fill={col} />}</>}
+            : <><rect className="gx" style={I(i)} x={x(d.start)} y={cy - bh / 2} width={w} height={bh} rx={Math.min(2, rx)} fill={col} opacity={progress ? 0.25 : 1} />{progress && <rect className="gx" style={I(i + 2)} x={x(d.start)} y={cy - bh / 2} width={(w * d.done) / 100} height={bh} rx={Math.min(2, rx)} fill={col} />}</>}
         </g>;
       })}
       {today != null && <g pointerEvents="none"><line x1={x(today)} x2={x(today)} y1={b.y0 - 4} y2={b.y1} stroke="var(--c8)" strokeWidth="1.5" /><circle cx={x(today)} cy={b.y0 - 4} r="3" fill="var(--c8)" /></g>}
@@ -168,9 +168,9 @@ export function Waffle({ data, shape = 'square', wide, gap = 2 }: any) {
   return (
     <Chart label="Waffle chart" legend={data.length > 1 ? data.map((d: any) => d.label + ' ' + d.value + '%') : undefined}>
       {Array.from({ length: 100 }, (_, k) => {
-        const c = wide ? Math.floor(k / rows) : k % cols, r = wide ? k % rows : rows - 1 - Math.floor(k / cols), ci = cells[k], col = ci == null ? 'var(--track)' : C(ci), x = ox + cs * c, y = oy + cs * r;
+        const c = wide ? Math.floor(k / rows) : k % cols, r = wide ? k % rows : rows - 1 - Math.floor(k / cols), ci = cells[k], col = ci == null ? 'var(--track-fill)' : C(ci), x = ox + cs * c, y = oy + cs * r;
         const pr = { ...m(ci == null ? 'Remaining' : data[ci].label, (ci == null ? 100 - cells.length : data[ci].value) + '%', col, 'pop'), style: I(Math.floor(k / 5)), fill: col };
-        return shape === 'circle' ? <circle key={k} {...pr} cx={x + cs / 2} cy={y + cs / 2} r={cs / 2 - gap / 2} /> : <rect key={k} {...pr} x={x + gap / 2} y={y + gap / 2} width={cs - gap} height={cs - gap} rx={shape === 'round' ? 4.5 : gap ? 2 : 0} />;
+        return shape === 'circle' ? <circle key={k} {...pr} cx={x + cs / 2} cy={y + cs / 2} r={cs / 2 - gap / 2} /> : <rect key={k} {...pr} x={x + gap / 2} y={y + gap / 2} width={cs - gap} height={cs - gap} rx={Math.min(2, shape === 'round' ? 4.5 : gap ? 2 : 0)} />;
       })}
       {data.length === 1 && wide && <text className="big" x={W / 2} y={oy - 14} textAnchor="middle">{data[0].value}%</text>}
     </Chart>
@@ -187,7 +187,7 @@ export function Pictogram({ data, icon = 'person', colorful }: any) {
         return <g key={i} {...m(d.label, d.value + ' in 10', col)}>
           <rect x="0" y={cy - rh / 2} width={W} height={rh} fill="transparent" /><text x={x0 - 12} y={cy + 3.5} textAnchor="end">{d.label}</text>
           {Array.from({ length: 10 }, (_, k) => { const f = k < d.value ? col : 'var(--mute-fill)', cx = x0 + st * (k + 0.5), s = Math.min(1.25, rh / 28);
-            return icon === 'person' ? <path key={k} className="pop" style={I(k)} d={PERSON} transform={`translate(${cx},${cy - 1}) scale(${s})`} fill={f} /> : icon === 'bar' ? <rect key={k} className="pop" style={I(k)} x={cx - 3} y={cy - rh * 0.3} width="6" height={rh * 0.6} rx="3" fill={f} /> : <circle key={k} className="pop" style={I(k)} cx={cx} cy={cy} r={Math.min(7, rh / 2 - 3)} fill={f} />; })}
+            return icon === 'person' ? <path key={k} className="pop" style={I(k)} d={PERSON} transform={`translate(${cx},${cy - 1}) scale(${s})`} fill={f} /> : icon === 'bar' ? <rect key={k} className="pop" style={I(k)} x={cx - 3} y={cy - rh * 0.3} width="6" height={rh * 0.6} rx="2" fill={f} /> : <circle key={k} className="pop" style={I(k)} cx={cx} cy={cy} r={Math.min(7, rh / 2 - 3)} fill={f} />; })}
           <text className="v" x={W - 10} y={cy + 3.5} textAnchor="end">{d.value}0%</text>
         </g>;
       })}

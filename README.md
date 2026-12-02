@@ -1,6 +1,6 @@
 # Liniqo Charts
 
-**528 interactive React charts in 62 components. Plain SVG and TypeScript. No chart library, no dependencies, light and dark.**
+**528 interactive React charts in 62 components. Monochrome, 2px corners, dashed grids. Plain SVG and TypeScript, no chart library, no dependencies, light and dark.**
 
 [Browse all 528 and copy the code →](https://liniqo.com/charts/?utm_source=github&utm_medium=readme&utm_campaign=charts)
 
@@ -67,7 +67,9 @@ Colours are CSS variables on `.ch` in `charts.css`: `--c1` to `--c8` for series,
 
 Dark mode switches when any parent has the `dark` class (Tailwind, next-themes) or `data-theme="dark"`.
 
-Charts have tooltips, hover states and entry animations, and the animations respect `prefers-reduced-motion`.
+The default palette is eight modern greys; set `--c1` to `--c8` to bring in your brand colours. Empty parts of bars, rings and tracks use a quiet square-dot fill (`--track` and `--dot`).
+
+Charts have tooltips, a dashed crosshair on hover and entry animations, and the animations respect `prefers-reduced-motion`.
 
 ## Files
 

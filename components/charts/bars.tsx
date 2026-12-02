@@ -12,18 +12,18 @@ export function Column({ data, mode = 'single', gradient, radius = 6, labels, gr
     <Chart label="Column chart">
       <defs>{data.map((_: any, i: number) => <Grad key={i} id={id + i} c={fill(mode, i, mi)} />)}</defs>
       {axes && <YAxis b={b} tk={tk} y={y} grid={grid} />}{!axes && <line x1={b.x0} x2={b.x1} y1={b.y1} y2={b.y1} className="base" />}
-      {mode === 'max' && <rect x={s.c(mi) - 14} y={b.y1 + 4.5} width="28" height="14" rx="7" fill="var(--mute-fill)" />}
+      {mode === 'max' && <rect x={s.c(mi) - 14} y={b.y1 + 4.5} width="28" height="14" rx="2" fill="var(--mute-fill)" />}
       <XAxis labels={data.map((d: any) => d.label)} x={s.c} y={b.y1} />
       {data.map((d: any, i: number) => (
         <g key={i} {...m(d.label, fmt(d.value), fill(mode, i, mi))}>
           <rect x={s.x(i) - 3} y={b.y0} width={s.bw + 6} height={b.h} fill="transparent" />
-          {track && <path d={rbar(s.x(i), b.y0, s.bw, b.h, pill ? 99 : radius, pill ? 'a' : 't')} fill="var(--track)" />}
+          {track && <path d={rbar(s.x(i), b.y0, s.bw, b.h, pill ? 99 : radius, pill ? 'a' : 't')} fill="var(--track-fill)" />}
           <path className="gy" style={I(i)} d={rbar(s.x(i), y(d.value), s.bw, b.y1 - y(d.value), pill ? 99 : radius, pill ? 'a' : 't')} fill={gradient ? `url(#${id + i})` : fill(mode, i, mi)} />
           {labels && <text className="v fd" style={I(i + 6)} x={s.c(i)} y={y(d.value) - 5} textAnchor="middle">{fmt(d.value)}</text>}
         </g>
       ))}
-      {avg && <g pointerEvents="none"><line x1={b.x0} x2={b.x1} y1={y(mean)} y2={y(mean)} stroke="var(--ink)" strokeDasharray="1 4" strokeLinecap="round" strokeWidth="1.5" /><rect x={b.x0} y={y(mean) - 8} width="40" height="16" rx="8" fill="var(--ink)" /><text x={b.x0 + 20} y={y(mean) + 3.5} textAnchor="middle" style={{ fill: 'var(--surface)', fontWeight: 600 }}>Avg {mean}</text></g>}
-      {chip && <g className="pop" style={I(10)} pointerEvents="none"><rect x={s.c(mi) - 17} y={y(max) - 21} width="34" height="16" rx="8" fill={C(0)} /><text x={s.c(mi)} y={y(max) - 9.5} textAnchor="middle" style={{ fill: '#fff', fontWeight: 600 }}>{fmt(max)}</text></g>}
+      {avg && <g pointerEvents="none"><line x1={b.x0} x2={b.x1} y1={y(mean)} y2={y(mean)} stroke="var(--ink)" strokeDasharray="1 4" strokeLinecap="round" strokeWidth="1.5" /><rect x={b.x0} y={y(mean) - 8} width="40" height="16" rx="2" fill="var(--ink)" /><text x={b.x0 + 20} y={y(mean) + 3.5} textAnchor="middle" style={{ fill: 'var(--surface)', fontWeight: 600 }}>Avg {mean}</text></g>}
+      {chip && <g className="pop" style={I(10)} pointerEvents="none"><rect x={s.c(mi) - 17} y={y(max) - 21} width="34" height="16" rx="2" fill={C(0)} /><text x={s.c(mi)} y={y(max) - 9.5} textAnchor="middle" style={{ fill: 'var(--on1)', fontWeight: 600 }}>{fmt(max)}</text></g>}
     </Chart>
   );
 }
@@ -40,7 +40,7 @@ export function Bar({ data, mode = 'single', gradient, radius = 6, labels = true
         <g key={i} {...m(d.label, fmt(d.value), fill(mode, i, mi))}>
           <rect x="0" y={s.x(i) - 3} width={W} height={s.bw + 6} fill="transparent" />
           <text x={b.x0 - 8} y={s.c(i) + 3.5} textAnchor="end">{d.label}</text>
-          {track && <path d={rbar(b.x0, s.x(i), b.w, s.bw, pill ? 99 : radius, pill ? 'a' : 'r')} fill="var(--track)" />}
+          {track && <path d={rbar(b.x0, s.x(i), b.w, s.bw, pill ? 99 : radius, pill ? 'a' : 'r')} fill="var(--track-fill)" />}
           <path className="gx" style={I(i)} d={rbar(b.x0, s.x(i), x(d.value) - b.x0, s.bw, pill ? 99 : radius, pill ? 'a' : 'r')} fill={gradient ? `url(#${id + i})` : fill(mode, i, mi)} />
           {labels && <text className="v fd" style={I(i + 4)} x={track ? b.x1 + 6 : x(d.value) + 6} y={s.c(i) + 3.5}>{fmt(d.value)}</text>}
         </g>
@@ -201,8 +201,8 @@ export function Bullet({ data, bands = true, thin, colorful, marker = 'tick' }: 
         const col = colorful ? C(i) : C(0), bh = thin ? 4 : s.bw * 0.38;
         return <g key={i} {...m(d.label, [{ k: 'Actual', v: d.value + '%', c: col }, { k: 'Target', v: d.target + '%' }])}>
           <text x={b.x0 - 8} y={s.c(i) + 3.5} textAnchor="end">{d.label}</text>
-          {bands ? [100, 75, 50].map((r, j) => <rect key={j} x={b.x0} y={s.x(i)} width={x(r) - b.x0} height={s.bw} rx="2" fill="var(--ink)" opacity={0.05 + j * 0.035} />) : <rect x={b.x0} y={s.c(i) - bh / 2} width={b.w} height={bh} rx={bh / 2} fill="var(--track)" />}
-          <rect className="gx" style={I(i)} x={b.x0} y={s.c(i) - bh / 2} width={x(d.value) - b.x0} height={bh} rx={bands ? 1 : bh / 2} fill={col} />
+          {bands ? [100, 75, 50].map((r, j) => <rect key={j} x={b.x0} y={s.x(i)} width={x(r) - b.x0} height={s.bw} rx="2" fill="var(--ink)" opacity={0.05 + j * 0.035} />) : <rect x={b.x0} y={s.c(i) - bh / 2} width={b.w} height={bh} rx={Math.min(2, bh / 2)} fill="var(--track-fill)" />}
+          <rect className="gx" style={I(i)} x={b.x0} y={s.c(i) - bh / 2} width={x(d.value) - b.x0} height={bh} rx={Math.min(2, bands ? 1 : bh / 2)} fill={col} />
           {marker === 'tick' ? <rect x={x(d.target) - 1.25} y={s.x(i) + 2} width="2.5" height={s.bw - 4} rx="1" fill="var(--ink)" /> : <path d={`M${x(d.target)},${s.x(i) + s.bw / 2 - 6}l5,6l-5,6l-5,-6Z`} fill="var(--ink)" stroke="var(--surface)" strokeWidth="1.5" />}
         </g>;
       })}
@@ -220,7 +220,7 @@ export function RangeBar({ data, pill, gradient, mid, colorful, unit = '°' }: a
       {data.map((d: any, i: number) => (
         <g key={i} {...m(d.label, [{ k: 'High', v: d.hi + unit }, { k: 'Low', v: d.lo + unit }], colorful ? C(i) : C(0))}>
           <rect x={s.x(i) - 3} y={b.y0} width={s.bw + 6} height={b.h} fill="transparent" />
-          <rect className="fd" style={I(i)} x={s.x(i)} y={y(d.hi)} width={s.bw} height={y(d.lo) - y(d.hi)} rx={pill ? s.bw / 2 : 4} fill={gradient ? `url(#${id + i})` : colorful ? C(i) : C(0)} />
+          <rect className="fd" style={I(i)} x={s.x(i)} y={y(d.hi)} width={s.bw} height={y(d.lo) - y(d.hi)} rx={Math.min(2, pill ? s.bw / 2 : 4)} fill={gradient ? `url(#${id + i})` : colorful ? C(i) : C(0)} />
           {mid && <circle cx={s.c(i)} cy={y(d.mid)} r="3" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />}
         </g>
       ))}
@@ -258,7 +258,7 @@ export function Marimekko({ data, gap = 2, labels, radius = 5 }: any) {
           {series.map((se: any, j: number) => {
             const h = (se.values[i] / tot[i]) * b.h, y0 = ya - h; ya = y0;
             return <g key={j} {...m(l, [{ k: se.name, v: Math.round((se.values[i] / tot[i]) * 100) + '%', c: C(j) }, { k: 'Segment share', v: Math.round((tot[i] / all) * 100) + '%' }])}>
-              <rect x={x0} y={y0 + (j < series.length - 1 ? gap : 0)} width={w} height={Math.max(1, h - (j < series.length - 1 ? gap : 0))} rx={radius} fill={C(j)} />
+              <rect x={x0} y={y0 + (j < series.length - 1 ? gap : 0)} width={w} height={Math.max(1, h - (j < series.length - 1 ? gap : 0))} rx={Math.min(2, radius)} fill={C(j)} />
               {labels && h > 16 && w > 26 && <text x={x0 + 5} y={y0 + gap + 12} style={{ fill: on(j), fontWeight: 600 }}>{Math.round((se.values[i] / tot[i]) * 100)}%</text>}
             </g>;
           })}
@@ -279,8 +279,8 @@ export function ProgressList({ data, thick, colorful, gradient, segments, square
         return <g key={i} {...m(d.label, d.value + '%', col)}>
           <rect x="0" y={y} width={W} height={rowH} fill="transparent" />
           <text x={x0} y={y + 11} style={{ fill: 'var(--ink2)' }}>{d.label}</text><text className="v" x={x1} y={y + 11} textAnchor="end">{d.value}%</text>
-          {segments ? Array.from({ length: 20 }, (_, k) => <rect key={k} className="fd" style={I(k)} x={x0 + (w / 20) * k} y={by} width={w / 20 - 2} height={bh} rx={square ? 0 : 1.5} fill={k < Math.round(d.value / 5) ? col : 'var(--track)'} />)
-            : <><rect x={x0} y={by} width={w} height={bh} rx={square ? 1 : bh / 2} fill="var(--track)" /><rect className="gx" style={I(i)} x={x0} y={by} width={(w * d.value) / 100} height={bh} rx={square ? 1 : bh / 2} fill={gradient ? `url(#${id + i})` : col} /></>}
+          {segments ? Array.from({ length: 20 }, (_, k) => <rect key={k} className="fd" style={I(k)} x={x0 + (w / 20) * k} y={by} width={w / 20 - 2} height={bh} rx={Math.min(2, square ? 0 : 1.5)} fill={k < Math.round(d.value / 5) ? col : 'var(--track-fill)'} />)
+            : <><rect x={x0} y={by} width={w} height={bh} rx={Math.min(2, square ? 1 : bh / 2)} fill="var(--track-fill)" /><rect className="gx" style={I(i)} x={x0} y={by} width={(w * d.value) / 100} height={bh} rx={Math.min(2, square ? 1 : bh / 2)} fill={gradient ? `url(#${id + i})` : col} /></>}
         </g>;
       })}
     </Chart>

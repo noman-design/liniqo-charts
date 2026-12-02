@@ -35,7 +35,7 @@ export function Heatmap({ data, shape = 'square', values, gap = 2, diverging, hu
       {z.map((row: number[], i: number) => row.map((v, j) => {
         const t = (v - mn) / (mx - mn), col = diverging ? DIV((v - mid) / ((mx - mn) / 2)) : S(t), x0 = b.x0 + cw * j, y0 = b.y0 + chh * i, pr = { ...m(rows[i] + ' · ' + cols[j], fmt(v), col, 'fd'), style: I(i + j) };
         return <g key={i + '-' + j}>{shape === 'circle' ? <><rect x={x0} y={y0} width={cw} height={chh} fill="transparent" {...m(rows[i] + ' · ' + cols[j], fmt(v), col)} /><circle {...pr} cx={x0 + cw / 2} cy={y0 + chh / 2} r={Math.max(1.5, (Math.min(cw, chh) / 2 - 1) * Math.sqrt(t))} fill={S(0.35 + t * 0.65)} pointerEvents="none" /></>
-          : <rect {...pr} x={x0 + gap / 2} y={y0 + gap / 2} width={cw - gap} height={chh - gap} rx={shape === 'round' ? 5 : gap ? 2 : 0} fill={col} />}
+          : <rect {...pr} x={x0 + gap / 2} y={y0 + gap / 2} width={cw - gap} height={chh - gap} rx={Math.min(2, shape === 'round' ? 5 : gap ? 2 : 0)} fill={col} />}
           {values && <text x={x0 + cw / 2} y={y0 + chh / 2 + 3} textAnchor="middle" pointerEvents="none" style={{ fill: diverging ? (Math.abs(t - 0.5) > 0.3 ? '#fff' : 'var(--ink)') : t > 0.5 ? 'var(--seq-on-hi)' : 'var(--seq-on-lo)', fontSize: 8.5 }}>{v}</text>}</g>;
       }))}
     </Chart>
@@ -51,8 +51,8 @@ export function Calendar({ data, shape = 'square', hue = 1, months = true, level
       {['Mon', 'Wed', 'Fri'].map((d, i) => <text key={d} x={b.x0 - 6} y={oy + cs * (i * 2 + 0.5) + 3.5} textAnchor="end">{d}</text>)}
       {months && MO.map((mo, i) => <text key={mo} x={b.x0 + cs * (i * 4.35 + 0.2)} y={oy - 7}>{mo}</text>)}
       {data.map((v: number, i: number) => {
-        const wk = Math.floor(i / 7), d = i % 7, col = v ? S(0.12 + lv(v) * 0.88) : 'var(--track)', pr = { ...m(`Week ${wk + 1}, ${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][d]}`, v + ' commits', col, 'fd'), style: I(wk), fill: col };
-        return shape === 'circle' ? <circle key={i} {...pr} cx={b.x0 + cs * (wk + 0.5)} cy={oy + cs * (d + 0.5)} r={cs / 2 - 1.2} /> : <rect key={i} {...pr} x={b.x0 + cs * wk + 1} y={oy + cs * d + 1} width={cs - 2} height={cs - 2} rx={shape === 'round' ? 3 : 1} />;
+        const wk = Math.floor(i / 7), d = i % 7, col = v ? S(0.12 + lv(v) * 0.88) : 'var(--track-fill)', pr = { ...m(`Week ${wk + 1}, ${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][d]}`, v + ' commits', col, 'fd'), style: I(wk), fill: col };
+        return shape === 'circle' ? <circle key={i} {...pr} cx={b.x0 + cs * (wk + 0.5)} cy={oy + cs * (d + 0.5)} r={cs / 2 - 1.2} /> : <rect key={i} {...pr} x={b.x0 + cs * wk + 1} y={oy + cs * d + 1} width={cs - 2} height={cs - 2} rx={Math.min(2, shape === 'round' ? 3 : 1)} />;
       })}
       <text x={b.x1 - 76} y={CH - 5} textAnchor="end">Less</text>{[0.12, 0.4, 0.7, 1].map((t, i) => <rect key={i} x={b.x1 - 72 + i * 11} y={CH - 13} width="9" height="9" rx="2" fill={S(t)} />)}<text x={b.x1} y={CH - 5} textAnchor="end">More</text>
     </Chart>
@@ -71,7 +71,7 @@ export function BoxPlot({ data, points, colorful, thin, mean, fillBox = true }: 
           <rect x={s.x(i) - 8} y={b.y0} width={s.bw + 16} height={b.h} fill="transparent" />
           <line x1={cx} x2={cx} y1={y(st.max)} y2={y(st.min)} stroke={col} strokeWidth="1.5" />
           {!thin && [st.max, st.min].map((v, j) => <line key={j} x1={cx - 5} x2={cx + 5} y1={y(v)} y2={y(v)} stroke={col} strokeWidth="1.5" />)}
-          <rect x={x0} y={y(st.q3)} width={s.bw} height={y(st.q1) - y(st.q3)} rx="3" fill={fillBox ? col : 'var(--surface)'} fillOpacity={fillBox ? (thin ? 1 : 0.22) : 1} stroke={col} strokeWidth="1.5" />
+          <rect x={x0} y={y(st.q3)} width={s.bw} height={y(st.q1) - y(st.q3)} rx="2" fill={fillBox ? col : 'var(--surface)'} fillOpacity={fillBox ? (thin ? 1 : 0.22) : 1} stroke={col} strokeWidth="1.5" />
           {thin ? <circle cx={cx} cy={y(st.med)} r="3" fill="var(--surface)" stroke={col} strokeWidth="1.5" /> : <line x1={x0} x2={x0 + s.bw} y1={y(st.med)} y2={y(st.med)} stroke={col} strokeWidth="2.5" />}
           {mean && <path d={`M${cx},${y(st.mean) - 4}l4,4l-4,4l-4,-4Z`} fill="var(--ink)" stroke="var(--surface)" />}
           {points && d.values.map((v: number, j: number) => <circle key={j} cx={s.c(i) + s.bw / 2 + 2 + ((j * 7) % 9)} cy={y(v)} r="1.8" fill={col} opacity=".55" />)}

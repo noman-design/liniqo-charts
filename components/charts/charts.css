@@ -1,33 +1,45 @@
 /* Liniqo Charts. Import once, e.g. in your root layout: import "@/components/charts/charts.css"
    Colours are CSS variables on .ch. Dark mode follows a .dark class or [data-theme="dark"] on any parent. */
-.ch{--font:inherit;--page:#f1f2f5;--surface:#ffffff;--ink:#14151a;--ink2:#5b5e6b;--muted:#9a9dab;--grid:#eceef2;--axis:#e1e3ea;--line:rgba(20,21,26,.07);
-  --track:#f0f1f5;--mute-fill:color-mix(in oklab,var(--c1) 17%,var(--surface));--accent:#5b5fe9;--accent-ink:#4a4ed6;
-  --c1:#5b5fe9;--c2:#f5803e;--c3:#1fb37f;--c4:#e59c10;--c5:#ec6a9c;--c6:#16b1cf;--c7:#9b6bf2;--c8:#ef4f5f;--on4:#14151a;
-  --seq-lo:#e4e5fd;--seq-hi:#2c2f9c;--seq2-lo:#fde3d3;--seq2-hi:#a8430f;--seq-on-hi:#fff;--seq-on-lo:#14151a;--mid:#f1f2f5;
-  --s-good:#1fb37f;--s-warn:#f0a81c;--s-crit:#ef4f5f;--good-ink:#0f8a5f;--shadow:0 1px 2px rgba(20,21,26,.04),0 10px 28px -16px rgba(20,21,26,.12);}
-.dark .ch,[data-theme="dark"] .ch{--page:#0e0f12;--surface:#17181c;--ink:#f2f3f7;--ink2:#b4b7c4;--muted:#7d8090;--grid:#23252b;--axis:#2e3038;--line:rgba(255,255,255,.07);
-  --track:#22242a;--mute-fill:color-mix(in oklab,var(--c1) 26%,var(--surface));--accent:#6b6ff0;--accent-ink:#a3a6f7;
-  --c1:#6b6ff0;--c2:#dc692e;--c3:#1fa876;--c4:#c08408;--c5:#e0608f;--c6:#14a3c0;--c7:#a064e8;--c8:#e84d5c;--on4:#fff;
-  --seq-lo:#26286b;--seq-hi:#b9bbfa;--seq2-lo:#5c2610;--seq2-hi:#f6b08c;--seq-on-hi:#14151a;--seq-on-lo:#fff;--mid:#2a2c33;--good-ink:#3fd29c;--shadow:none}
+.ch{--font:inherit;--page:#f4f4f5;--surface:#ffffff;--ink:#18181b;--ink2:#52525b;--muted:#8a8a93;--grid:#e4e4e8;--axis:#18181b;--line:rgba(20,21,26,.07);
+  --track:#f1f1f3;--dot:#b9b9c1;--mute-fill:color-mix(in oklab,var(--c1) 12%,var(--surface));--accent:#18181b;--accent-ink:#18181b;
+  --c1:#18181b;--c2:#9a9aa3;--c3:#3f3f46;--c4:#d0d0d6;--c5:#63636c;--c6:#b6b6be;--c7:#2b2b31;--c8:#c2c2c9;
+  --on1:#fafafa;--on2:#18181b;--on3:#fafafa;--on4:#18181b;--on5:#fafafa;--on6:#18181b;--on7:#fafafa;--on8:#18181b;
+  --seq-lo:#f0f0f2;--seq-hi:#18181b;--seq2-lo:#eeeef0;--seq2-hi:#52525b;--seq-on-hi:#fafafa;--seq-on-lo:#18181b;--mid:#ececef;--div-neg:#8a8a93;
+  --s-good:#18181b;--s-warn:#8a8a93;--s-crit:#c9c9cf;--good-ink:#18181b;--shadow:0 1px 2px rgba(20,21,26,.04),0 10px 28px -16px rgba(20,21,26,.12);}
+.dark .ch,[data-theme="dark"] .ch{--page:#0c0c0e;--surface:#141416;--ink:#f4f4f5;--ink2:#b4b4bb;--muted:#7c7c86;--grid:#2a2a2f;--axis:#f4f4f5;--line:rgba(255,255,255,.07);
+  --track:#202024;--dot:#46464e;--mute-fill:color-mix(in oklab,var(--c1) 16%,var(--surface));--accent:#f4f4f5;--accent-ink:#f4f4f5;
+  --c1:#f4f4f5;--c2:#7c7c86;--c3:#d4d4d8;--c4:#4a4a52;--c5:#a8a8b0;--c6:#5c5c65;--c7:#e4e4e7;--c8:#55555d;
+  --on1:#18181b;--on2:#f4f4f5;--on3:#18181b;--on4:#f4f4f5;--on5:#18181b;--on6:#f4f4f5;--on7:#18181b;--on8:#f4f4f5;
+  --seq-lo:#222226;--seq-hi:#f4f4f5;--seq2-lo:#232327;--seq2-hi:#a8a8b0;--seq-on-hi:#18181b;--seq-on-lo:#f4f4f5;--mid:#2a2a2f;--div-neg:#76767f;
+  --s-good:#f4f4f5;--s-warn:#7c7c86;--s-crit:#45454c;--good-ink:#f4f4f5;--shadow:none}
 .ch{position:relative;font-family:var(--font)}
 .ch svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .ch text{font:9.5px var(--font);fill:var(--muted);font-variant-numeric:tabular-nums}
 .ch text.v{fill:var(--ink2);font-weight:600}
 .ch text.big{font:700 26px var(--font);fill:var(--ink);font-variant-numeric:normal;letter-spacing:-.02em}
-.ch .grid{stroke:var(--grid);stroke-width:1;stroke-dasharray:2 4;stroke-linecap:round;display:initial}
-.ch .base{stroke:var(--axis);stroke-width:1}
+.ch .grid{stroke:var(--grid);stroke-width:1;stroke-dasharray:3 3;stroke-linecap:butt;display:initial}
+.ch .base{stroke:var(--axis);stroke-width:1;opacity:.85}
 .ch line.grid,.ch path.grid,.ch circle.grid{fill:none}
 .ch .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:6px 4px 0;font-size:11.5px;color:var(--ink2)}
-.ch .lg span{display:inline-flex;align-items:center;gap:5px}
-.ch .lg i,.ch .tip i{width:7px;height:7px;border-radius:99px;flex:none;display:inline-block}
-.ch .tip{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--ink);color:var(--surface);border-radius:12px;padding:7px 10px;font-size:12px;line-height:1.45;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.ch .tip.below{transform:translate(-50%,16px)}
-.ch .tip b{display:block;font-weight:600;margin-bottom:1px}
+.ch .lg span{display:inline-flex;align-items:center;gap:6px}
+.ch .lg i,.ch .tip i{width:7px;height:7px;border-radius:1px;flex:none;display:inline-block}
+.ch .tip i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.ch .tip{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--ink);color:var(--surface);border-radius:3px;padding:7px 10px 8px;font-size:12px;line-height:1.5;white-space:nowrap;transition:left .12s cubic-bezier(.2,.8,.2,1),top .12s cubic-bezier(.2,.8,.2,1);animation:tipin .22s cubic-bezier(.2,.8,.2,1)}
+.ch .tip:after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:1px}
+.ch .tip.below{transform:translate(-50%,18px)}
+.ch .tip.below:after{bottom:auto;top:-4px}
+@keyframes tipin{from{opacity:0;margin-top:5px}}
+.ch .tip b{display:block;font:500 10px var(--mono,ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:3px}
 .ch .tip div{display:flex;align-items:center;gap:6px}
 .ch .tip span{opacity:.7}
-.ch .tip em{font-style:normal;font-weight:600;margin-left:auto;padding-left:10px;font-variant-numeric:tabular-nums}
-.ch .m{transition:opacity .15s;cursor:default}
-@media(hover:hover){.ch:has(.m:hover) .m:not(:hover){opacity:.38}}
+.ch .tip em{font:600 12px var(--mono,ui-monospace,monospace);font-style:normal;margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}
+.ch .m{transition:opacity .28s cubic-bezier(.2,.8,.2,1),filter .28s;cursor:crosshair}
+@media(hover:hover){.ch:has(.m:hover) .m:not(:hover){opacity:.22;filter:saturate(0)}.ch .m:hover{opacity:1}}
+.ch .xh{position:absolute;pointer-events:none;z-index:2;opacity:.55;animation:lqc-fd .2s ease-out}
+.ch .xv{top:0;bottom:0;width:0;border-left:1px dashed var(--ink);transition:left .08s linear}
+.ch .xx{left:0;right:0;height:0;border-top:1px dashed var(--ink);transition:top .08s linear}
+.ch .xp{position:absolute;pointer-events:none;z-index:2;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--surface);border:1.5px solid var(--ink);border-radius:1px;transition:left .08s linear,top .08s linear;animation:lqc-pop .25s cubic-bezier(.3,1.3,.5,1)}
+@media(hover:none){.xh,.xp{display:none}}
 .ch .gy,.ch .gyd,.ch .gx,.ch .gxl,.ch .pop{transform-box:fill-box}
 .ch .gy{transform-origin:50% 100%;animation:lqc-gy .7s cubic-bezier(.2,.8,.2,1) backwards}
 .ch .gyd{transform-origin:50% 0;animation:lqc-gy .7s cubic-bezier(.2,.8,.2,1) backwards}

@@ -152,7 +152,7 @@ export function ErrorBars({ data, mode = 'dot', caps = true, colorful }: any) {
           <g key={i} {...m(d.label, [{ k: 'Estimate', v: d.value, c: col }, { k: '95% CI', v: d.lo + '–' + d.hi }])}>
             <rect x={s.x(i) - 6} y={b.y0} width={s.bw + 12} height={b.h} fill="transparent" />
             {mode === 'bar' && <path className="gy" style={I(i)} d={rbar(s.x(i), y(d.value), s.bw, b.y1 - y(d.value))} fill={col} opacity=".35" />}
-            {mode === 'box' && <rect className="fd" style={I(i)} x={s.x(i)} y={y(d.hi)} width={s.bw} height={y(d.lo) - y(d.hi)} rx="4" fill={col} opacity=".2" />}
+            {mode === 'box' && <rect className="fd" style={I(i)} x={s.x(i)} y={y(d.hi)} width={s.bw} height={y(d.lo) - y(d.hi)} rx="2" fill={col} opacity=".2" />}
             {mode !== 'box' && <line className="fd" style={I(i)} x1={cx} x2={cx} y1={y(d.hi)} y2={y(d.lo)} stroke={mode === 'bar' ? 'var(--ink2)' : col} strokeWidth="2" strokeLinecap="round" />}
             {caps && mode !== 'box' && [d.hi, d.lo].map((v, j) => <line key={j} x1={cx - 5} x2={cx + 5} y1={y(v)} y2={y(v)} stroke={mode === 'bar' ? 'var(--ink2)' : col} strokeWidth="2" strokeLinecap="round" />)}
             {mode === 'box' ? <line x1={s.x(i)} x2={s.x(i) + s.bw} y1={y(d.value)} y2={y(d.value)} stroke={col} strokeWidth="2.5" /> : mode === 'dot' && <circle className="pop" style={I(i)} cx={cx} cy={y(d.value)} r="5" fill={col} stroke="var(--surface)" strokeWidth="2" />}

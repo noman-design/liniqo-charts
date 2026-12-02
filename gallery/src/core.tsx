@@ -4,12 +4,12 @@ import React, { useMemo, useRef, useState, useId } from 'react';
 export const W = 320, H = 200;
 export type P = [number, number];
 export const C = (i: number) => `var(--c${(i % 8) + 1})`;
-export const on = (i: number) => (i % 8 === 3 ? 'var(--on4)' : '#fff');
+export const on = (i: number) => `var(--on${(i % 8) + 1})`;
 export const SEQ = (t: number) => `color-mix(in oklab, var(--seq-hi) ${Math.round(Math.max(0, Math.min(1, t)) * 100)}%, var(--seq-lo))`;
 export const SEQ2 = (t: number) => `color-mix(in oklab, var(--seq2-hi) ${Math.round(Math.max(0, Math.min(1, t)) * 100)}%, var(--seq2-lo))`;
 export const DIV = (t: number) => t >= 0
   ? `color-mix(in oklab, var(--c1) ${Math.round(Math.min(1, t) * 100)}%, var(--mid))`
-  : `color-mix(in oklab, var(--c8) ${Math.round(Math.min(1, -t) * 100)}%, var(--mid))`;
+  : `color-mix(in oklab, var(--div-neg) ${Math.round(Math.min(1, -t) * 100)}%, var(--mid))`;
 export const uid = () => useId().replace(/:/g, '');
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
@@ -73,7 +73,7 @@ export function arcLine(cx: number, cy: number, r: number, a0: number, a1: numbe
   return `M${polar(cx, cy, r, a0)}A${r},${r} 0 ${lg} 1 ${polar(cx, cy, r, a1)}`;
 }
 export function rbar(x: number, y: number, w: number, h: number, r = 4, side = 't') {
-  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  r = Math.max(0, Math.min(r, 2, w / 2, h / 2)); // Liniqo look: 2px corners at most
   if (w <= 0 || h <= 0) return '';
   if (!r || side === 'n') return `M${x},${y}h${w}v${h}h${-w}Z`;
   if (side === 't') return `M${x},${y + h}V${y + r}q0,${-r} ${r},${-r}h${w - 2 * r}q${r},0 ${r},${r}V${y + h}Z`;
@@ -112,9 +112,15 @@ export function Chart({ children, h = H, label, legend }: { children: any; h?: n
     },
     hide() { setTip(null); },
   }), []);
+  const pid = 'lqd' + useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
-    <div className="ch" ref={(el) => { (ref as any).current = el; if (el) APIS.set(el, api); }} onPointerLeave={api.hide}>
-        <svg viewBox={`0 0 ${W} ${h}`} role="img" aria-label={label}>{children}</svg>
+    <div className={'ch' + (tip ? ' on' : '')} style={{ ['--track-fill' as any]: `url(#${pid})` }} ref={(el) => { (ref as any).current = el; if (el) APIS.set(el, api); }} onPointerLeave={api.hide}>
+        <svg viewBox={`0 0 ${W} ${h}`} role="img" aria-label={label}>
+          {/* empty parts of bars, rings and tracks: a quiet square-dot fill */}
+          <defs><pattern id={pid} width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="var(--track)" /><rect x="1.5" y="1.5" width="1" height="1" fill="var(--dot)" /></pattern></defs>
+          {children}
+        </svg>
+        {tip && <><i className="xh xv" style={{ left: tip.x }} /><i className="xh xx" style={{ top: tip.y }} /><i className="xp" style={{ left: tip.x, top: tip.y }} /></>}
         {legend && legend.length > 1 && (
           <div className="lg">{legend.map((l: any, i) => <span key={i}><i style={{ background: l.c ?? C(i) }} />{l.n ?? l}</span>)}</div>
         )}
