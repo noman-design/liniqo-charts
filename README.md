@@ -2,11 +2,15 @@
 
 **528 interactive React charts in 62 components. Monochrome, 2px corners, dashed grids. Plain SVG and TypeScript, no chart library, no dependencies, light and dark.**
 
-[Browse all 528 and copy the code →](https://liniqo.com/charts/?utm_source=github&utm_medium=readme&utm_campaign=charts)
+[Browse all 528 and copy the code →](https://liniqo.com/charts/?utm_source=github&utm_medium=readme&utm_campaign=charts) · [Get the Figma file →](https://www.figma.com/community/file/1710276707112622101/liniqo-charts-528-chart-components)
 
 ![Liniqo Charts preview](.github/preview.png)
 
 Copy the folder into your project and own the code. There's no package to install, no chart engine to configure and no runtime to load: each chart is a small React component that draws SVG.
+
+## Figma
+
+All 528 charts are also a free Figma file on Figma Community: one component per style, a monochrome set and a coloured set, with each section linked to its React code here. [Get the Figma file](https://www.figma.com/community/file/1710276707112622101/liniqo-charts-528-chart-components).
 
 ## Install
 
